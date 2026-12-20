@@ -11,7 +11,7 @@
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" href="icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="icon.svg" />
-  <link rel="stylesheet" href="admin.css" />
+  <link rel="stylesheet" href="admin.css?v=3" />
 </head>
 <body>
   <!-- ===== ĐĂNG NHẬP ===== -->
@@ -98,6 +98,17 @@
       <h3 id="productFormTitle">Sản phẩm</h3>
       <form class="form" id="productForm">
         <input type="hidden" name="id" />
+        <div class="imgbox">
+          <div class="imgbox__preview" id="imgPreview"></div>
+          <div class="imgbox__ctrl">
+            <div class="imgbox__btns">
+              <label class="btn btn--ghost">📷 Tải ảnh lên<input type="file" id="imgFile" accept="image/jpeg,image/png,image/webp" hidden /></label>
+              <button type="button" class="btn btn--ghost" id="imgClear">🗑️ Bỏ ảnh</button>
+            </div>
+            <input name="image" placeholder="hoặc dán link ảnh https://..." maxlength="500" />
+            <small class="muted" id="imgStatus">Ảnh vuông đẹp nhất. Không có ảnh thì hiện biểu tượng.</small>
+          </div>
+        </div>
         <label>Tên sản phẩm *<input name="name" required maxlength="80" /></label>
         <div class="row">
           <label>Nhóm
@@ -129,7 +140,7 @@
 
   <div class="toast" id="toast"></div>
 
-  <script src="../config.js"></script>
-  <script src="admin.js"></script>
+  <script src="../config.js?v=3"></script>
+  <script src="admin.js?v=3"></script>
 </body>
 </html>

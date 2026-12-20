@@ -72,7 +72,7 @@ function beep() {
 async function login(e) {
   e.preventDefault();
   const err = $("#loginErr");
-  if (!API_URL) { err.textContent = "Chưa điền API_URL trong config.js"; return; }
+  if (!API_URL) { err.textContent = "Trang chưa có link máy chủ. Nếu đang dùng bản trên Netlify, hãy tải lại thư mục sua-chua-shop lên Netlify. Nếu mở trên máy, bấm Ctrl+F5."; return; }
   const btn = e.target.querySelector("button");
   btn.disabled = true; btn.textContent = "Đang kiểm tra...";
   state.key = $("#password").value;
@@ -315,7 +315,7 @@ async function updateOrder(o, changes, keepOpen) {
 function renderProducts() {
   $("#productList").innerHTML = state.products.length ? state.products.map((p) => `
     <div class="pitem ${p.active ? "" : "pitem--off"}" data-product="${p.id}">
-      <div class="pitem__img" style="background:${esc(p.bg)}">${esc(p.emoji)}</div>
+      <div class="pitem__img" style="background:${esc(p.bg)}">${p.image ? `<img src="${esc(p.image)}" alt="" loading="lazy" />` : esc(p.emoji)}</div>
       <div>
         <h4>${esc(p.name)}</h4>
         <small>${esc(CAT_NAMES[p.cat] || p.cat)} · ${esc(p.size)}</small><br />
@@ -332,10 +332,67 @@ function openProductForm(p) {
   f.reset();
   $("#productFormTitle").textContent = p ? "Sửa sản phẩm" : "Thêm sản phẩm";
   const v = p || { cat: "classic", bg: "#fff3e6", emoji: "🥛", active: true };
-  ["id", "name", "cat", "price", "oldPrice", "emoji", "tag", "size", "desc"].forEach((k) => (f.elements[k].value = v[k] ?? ""));
+  ["id", "name", "cat", "price", "oldPrice", "emoji", "tag", "size", "desc", "image"].forEach((k) => (f.elements[k].value = v[k] ?? ""));
   f.elements.bg.value = /^#[0-9a-f]{6}$/i.test(v.bg) ? v.bg : "#fff3e6";
   f.elements.active.checked = v.active !== false;
+  $("#imgStatus").textContent = "Ảnh vuông đẹp nhất. Không có ảnh thì hiện biểu tượng.";
+  renderImagePreview();
   $("#productModal").hidden = false;
+}
+
+function renderImagePreview() {
+  const f = $("#productForm");
+  const url = f.elements.image.value.trim();
+  const box = $("#imgPreview");
+  box.style.background = f.elements.bg.value;
+  box.innerHTML = /^https:\/\//.test(url) ? `<img src="${esc(url)}" alt="" />` : esc(f.elements.emoji.value || "🥛");
+  const img = box.querySelector("img");
+  if (img) img.onerror = () => { $("#imgStatus").textContent = "⚠️ Không hiện được ảnh từ link này"; };
+}
+
+// Thu nhỏ ảnh trên máy trước khi gửi (tối đa 800px, JPEG) cho nhanh và nhẹ
+function resizeImage(file, max = 800) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => {
+      const scale = Math.min(1, max / Math.max(img.width, img.height));
+      const c = document.createElement("canvas");
+      c.width = Math.round(img.width * scale);
+      c.height = Math.round(img.height * scale);
+      const ctx = c.getContext("2d");
+      ctx.fillStyle = "#fff"; // nền trắng cho ảnh PNG trong suốt
+      ctx.fillRect(0, 0, c.width, c.height);
+      ctx.drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(img.src);
+      resolve(c.toDataURL("image/jpeg", 0.85));
+    };
+    img.onerror = () => reject(new Error("Không đọc được file ảnh"));
+    img.src = URL.createObjectURL(file);
+  });
+}
+
+async function uploadImage(e) {
+  const file = e.target.files[0];
+  e.target.value = "";
+  if (!file) return;
+  if (!/^image\//.test(file.type)) return toast("❌ Vui lòng chọn file ảnh");
+  const f = $("#productForm");
+  const submit = f.querySelector("button[type=submit]");
+  const status = $("#imgStatus");
+  submit.disabled = true;
+  status.textContent = "⏳ Đang tải ảnh lên...";
+  try {
+    const dataUrl = await resizeImage(file);
+    $("#imgPreview").innerHTML = `<img src="${dataUrl}" alt="" />`;
+    const { url } = await api("uploadImage", { dataUrl, productId: f.elements.id.value });
+    f.elements.image.value = url;
+    status.textContent = "✅ Đã tải ảnh. Bấm \"Lưu sản phẩm\" để áp dụng.";
+  } catch (ex) {
+    status.textContent = "❌ " + ex.message;
+    renderImagePreview();
+  } finally {
+    submit.disabled = false;
+  }
 }
 
 async function saveProduct(product, silent) {
@@ -422,6 +479,9 @@ function bind() {
   });
   $("#addProductBtn").addEventListener("click", () => openProductForm(null));
   $("#productForm").addEventListener("submit", submitProduct);
+  $("#imgFile").addEventListener("change", uploadImage);
+  $("#imgClear").addEventListener("click", () => { $("#productForm").elements.image.value = ""; renderImagePreview(); });
+  ["image", "emoji", "bg"].forEach((n) => $("#productForm").elements[n].addEventListener("input", renderImagePreview));
 
   document.addEventListener("visibilitychange", () => { if (!document.hidden && state.key && !$("#appView").hidden) loadOrders(true); });
 }
