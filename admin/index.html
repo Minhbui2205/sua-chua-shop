@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#ff7aa2" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Yuna QL" />
+  <title>Yuna – Quản lý</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <!-- ===== ĐĂNG NHẬP ===== -->
+  <section class="login" id="loginView">
+    <form class="login__box" id="loginForm">
+      <div class="login__logo">🍓 Yu<span>na</span></div>
+      <p>Đăng nhập trang quản lý</p>
+      <input type="password" id="password" placeholder="Mật khẩu" autocomplete="current-password" required />
+      <button class="btn btn--primary btn--block" type="submit">Đăng nhập</button>
+      <p class="login__err" id="loginErr"></p>
+    </form>
+  </section>
+
+  <!-- ===== ỨNG DỤNG ===== -->
+  <div class="app" id="appView" hidden>
+    <header class="topbar">
+      <div class="topbar__logo">🍓 Yu<span>na</span> <small>Quản lý</small></div>
+      <div class="topbar__actions">
+        <span class="sync" id="syncInfo"></span>
+        <button class="icon-btn" id="refreshBtn" title="Tải lại">🔄</button>
+        <button class="icon-btn" id="notifyBtn" title="Bật thông báo">🔔</button>
+        <button class="icon-btn" id="logoutBtn" title="Đăng xuất">🚪</button>
+      </div>
+    </header>
+
+    <nav class="tabs" id="tabs">
+      <button class="tab active" data-tab="dashboard"><span>📊</span>Tổng quan</button>
+      <button class="tab" data-tab="orders"><span>🧾</span>Đơn hàng <b class="tab__badge" id="newBadge" hidden>0</b></button>
+      <button class="tab" data-tab="products"><span>🥛</span>Sản phẩm</button>
+    </nav>
+
+    <main class="main">
+      <!-- Tổng quan -->
+      <section class="view" id="view-dashboard">
+        <div class="stats" id="stats"></div>
+        <div class="grid2">
+          <div class="panel">
+            <h3>Doanh thu 7 ngày qua</h3>
+            <div class="bars" id="revenueChart"></div>
+          </div>
+          <div class="panel">
+            <h3>Sản phẩm bán chạy (30 ngày)</h3>
+            <ol class="top" id="topProducts"></ol>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>Đơn cần xử lý</h3>
+          <div id="pendingOrders"></div>
+        </div>
+      </section>
+
+      <!-- Đơn hàng -->
+      <section class="view" id="view-orders" hidden>
+        <div class="toolbar">
+          <div class="chips" id="statusFilter"></div>
+          <input type="search" id="orderSearch" placeholder="🔍 Tìm mã đơn, tên, SĐT..." />
+        </div>
+        <div id="orderList"></div>
+      </section>
+
+      <!-- Sản phẩm -->
+      <section class="view" id="view-products" hidden>
+        <div class="toolbar">
+          <p class="muted">Bấm vào sản phẩm để sửa. Sản phẩm bị ẩn sẽ không hiện trên trang shop.</p>
+          <button class="btn btn--primary" id="addProductBtn">+ Thêm sản phẩm</button>
+        </div>
+        <div class="plist" id="productList"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ===== CHI TIẾT ĐƠN ===== -->
+  <div class="modal" id="orderModal" hidden>
+    <div class="modal__box">
+      <button class="icon-btn modal__close" data-close>✕</button>
+      <div id="orderDetail"></div>
+    </div>
+  </div>
+
+  <!-- ===== SỬA SẢN PHẨM ===== -->
+  <div class="modal" id="productModal" hidden>
+    <div class="modal__box">
+      <button class="icon-btn modal__close" data-close>✕</button>
+      <h3 id="productFormTitle">Sản phẩm</h3>
+      <form class="form" id="productForm">
+        <input type="hidden" name="id" />
+        <label>Tên sản phẩm *<input name="name" required maxlength="80" /></label>
+        <div class="row">
+          <label>Nhóm
+            <select name="cat">
+              <option value="classic">Truyền thống</option>
+              <option value="fruit">Trái cây</option>
+              <option value="greek">Hy Lạp</option>
+              <option value="drink">Sữa chua uống</option>
+              <option value="combo">Combo</option>
+            </select>
+          </label>
+          <label>Quy cách<input name="size" placeholder="Hũ 100g" maxlength="40" /></label>
+        </div>
+        <div class="row">
+          <label>Giá bán (đ) *<input name="price" type="number" min="1000" step="1000" required /></label>
+          <label>Giá cũ (đ)<input name="oldPrice" type="number" min="0" step="1000" placeholder="Để trống nếu không giảm" /></label>
+        </div>
+        <div class="row">
+          <label>Biểu tượng<input name="emoji" maxlength="8" placeholder="🍓" /></label>
+          <label>Màu nền<input name="bg" type="color" value="#fff3e6" /></label>
+          <label>Nhãn<input name="tag" maxlength="20" placeholder="Mới, Bán chạy..." /></label>
+        </div>
+        <label>Mô tả<textarea name="desc" rows="3" maxlength="300"></textarea></label>
+        <label class="check"><input type="checkbox" name="active" checked /> Đang bán (hiện trên trang shop)</label>
+        <button class="btn btn--primary btn--block" type="submit">Lưu sản phẩm</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="../config.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

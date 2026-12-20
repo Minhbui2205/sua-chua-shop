@@ -1,0 +1,12 @@
+{
+  "name": "Yuna – Quản lý",
+  "short_name": "Yuna QL",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f3f6",
+  "theme_color": "#ff7aa2",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

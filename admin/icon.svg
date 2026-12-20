@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#ff7aa2"/>
+  <ellipse cx="256" cy="190" rx="150" ry="36" fill="#fff"/>
+  <path d="M118 196 L394 196 L360 410 Q356 430 336 430 L176 430 Q156 430 152 410 Z" fill="#fff" opacity=".95"/>
+  <text x="256" y="365" font-family="Segoe UI, Arial, sans-serif" font-size="150" font-weight="800" text-anchor="middle" fill="#ff7aa2">Y</text>
+</svg>
