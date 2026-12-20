@@ -93,6 +93,8 @@ let coupon = store.get("may_coupon", null);    // "YUNA10"
 let filter = { cat: "all", q: "", sort: "default" };
 
 const findProduct = (id) => PRODUCTS.find((p) => p.id === id);
+// Ảnh sản phẩm (nếu có), không thì hiện emoji
+const pic = (p) => (p.image ? `<img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" loading="lazy" />` : p.emoji);
 
 function saveCart() {
   store.set("may_cart", cart);
@@ -122,7 +124,7 @@ function renderProducts() {
       (p) => `
     <article class="card">
       <div class="card__img" style="background:${p.bg}" data-detail="${p.id}">
-        ${p.tag ? `<span class="card__tag">${p.tag}</span>` : ""}${p.emoji}
+        ${p.tag ? `<span class="card__tag">${p.tag}</span>` : ""}${pic(p)}
       </div>
       <div class="card__body">
         <h3 data-detail="${p.id}">${p.name}</h3>
@@ -143,7 +145,7 @@ function openDetail(id) {
   const box = $("#productDetail");
   box.innerHTML = `
     <div class="detail">
-      <div class="detail__img" style="background:${p.bg}">${p.emoji}</div>
+      <div class="detail__img" style="background:${p.bg}">${pic(p)}</div>
       <h3>${p.name}</h3>
       <div class="detail__meta">
         <span>📦 ${p.size}</span>
@@ -232,7 +234,7 @@ function renderCart() {
       const p = findProduct(i.id);
       return `
       <div class="cart-item">
-        <div class="cart-item__img" style="background:${p.bg}">${p.emoji}</div>
+        <div class="cart-item__img" style="background:${p.bg}">${pic(p)}</div>
         <div>
           <h4>${p.name}</h4>
           <small>${money(p.price)} · ${p.size}</small><br />
