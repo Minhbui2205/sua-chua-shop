@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yuna – Sữa chua tươi mỗi ngày</title>
+  <meta name="description" content="Yuna – sữa chua tươi làm thủ công mỗi ngày, giao tận nhà." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ===== HEADER ===== -->
+  <header class="header">
+    <div class="container header__inner">
+      <a href="#home" class="logo">🍓 Yu<span>na</span></a>
+      <nav class="nav" id="nav">
+        <a href="#home">Trang chủ</a>
+        <a href="#products">Sản phẩm</a>
+        <a href="#about">Về chúng tôi</a>
+        <a href="#reviews">Đánh giá</a>
+        <a href="#faq">Hỏi đáp</a>
+        <a href="#contact">Liên hệ</a>
+        <a href="#" id="openOrders">Đơn của tôi</a>
+      </nav>
+      <div class="header__actions">
+        <button class="cart-btn" id="openCart" aria-label="Giỏ hàng">
+          🛒 <span class="cart-count" id="cartCount">0</span>
+        </button>
+        <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="home">
+      <div class="container hero__inner">
+        <div class="hero__text">
+          <span class="badge">🌿 100% sữa tươi – không chất bảo quản</span>
+          <h1>Sữa chua tươi<br /><em>mát lành mỗi ngày</em></h1>
+          <p>Làm thủ công mỗi sáng từ sữa bò tươi Mộc Châu, men sống tự nhiên. Giao tận nhà trong 2 giờ nội thành.</p>
+          <div class="hero__cta">
+            <a href="#products" class="btn btn--primary">Mua ngay</a>
+            <a href="#about" class="btn btn--ghost">Tìm hiểu thêm</a>
+          </div>
+          <ul class="hero__stats">
+            <li><strong>10.000+</strong><span>khách hàng</span></li>
+            <li><strong>4.9★</strong><span>đánh giá</span></li>
+            <li><strong>2h</strong><span>giao hàng</span></li>
+          </ul>
+        </div>
+        <div class="hero__art" aria-hidden="true">
+          <div class="cup">
+            <div class="cup__top"></div>
+            <div class="cup__body">🍓</div>
+          </div>
+          <div class="float f1">🫐</div>
+          <div class="float f2">🥭</div>
+          <div class="float f3">🍯</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FEATURES ===== -->
+    <section class="features">
+      <div class="container features__grid">
+        <div class="feature"><span>🥛</span><h3>Sữa tươi nguyên chất</h3><p>Nguồn sữa từ trang trại đạt chuẩn VietGAP.</p></div>
+        <div class="feature"><span>🦠</span><h3>Men sống có lợi</h3><p>Hỗ trợ tiêu hoá, tăng đề kháng.</p></div>
+        <div class="feature"><span>🚚</span><h3>Giao nhanh 2 giờ</h3><p>Miễn phí ship cho đơn từ 200.000đ.</p></div>
+        <div class="feature"><span>❄️</span><h3>Bảo quản lạnh</h3><p>Đóng gói giữ lạnh suốt quá trình giao.</p></div>
+      </div>
+    </section>
+
+    <!-- ===== PRODUCTS ===== -->
+    <section class="section" id="products">
+      <div class="container">
+        <div class="section__head">
+          <h2>Sản phẩm của chúng tôi</h2>
+          <p>Chọn hương vị bạn yêu thích</p>
+        </div>
+
+        <div class="toolbar">
+          <div class="filters" id="filters"></div>
+          <div class="toolbar__right">
+            <input type="search" id="search" placeholder="🔍 Tìm sản phẩm..." />
+            <select id="sort">
+              <option value="default">Sắp xếp: Nổi bật</option>
+              <option value="price-asc">Giá: thấp → cao</option>
+              <option value="price-desc">Giá: cao → thấp</option>
+              <option value="name">Tên A → Z</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="products" id="productGrid"></div>
+        <p class="empty" id="emptyProducts" hidden>Không tìm thấy sản phẩm phù hợp.</p>
+      </div>
+    </section>
+
+    <!-- ===== PROMO ===== -->
+    <section class="promo">
+      <div class="container promo__inner">
+        <div>
+          <h2>Giảm 10% cho đơn đầu tiên 🎉</h2>
+          <p>Nhập mã <strong class="code">YUNA10</strong> khi thanh toán. Đơn từ 300.000đ nhập <strong class="code">YUNA50K</strong> giảm 50.000đ.</p>
+        </div>
+        <a href="#products" class="btn btn--light">Đặt hàng ngay</a>
+      </div>
+    </section>
+
+    <!-- ===== ABOUT ===== -->
+    <section class="section" id="about">
+      <div class="container about">
+        <div class="about__art" aria-hidden="true">🐄<span>🌾</span></div>
+        <div class="about__text">
+          <h2>Câu chuyện của Yuna</h2>
+          <p>Yuna bắt đầu từ căn bếp nhỏ của một gia đình yêu sữa chua. Chúng tôi tin rằng món ăn ngon nhất là món làm từ nguyên liệu sạch, công thức đơn giản và sự tận tâm.</p>
+          <p>Mỗi hũ sữa chua được ủ 8 tiếng ở nhiệt độ chuẩn, không dùng chất bảo quản, không hương liệu tổng hợp. Trái cây được chọn theo mùa từ các nhà vườn địa phương.</p>
+          <ul class="checklist">
+            <li>✅ Làm mới mỗi ngày, hạn dùng 7 ngày</li>
+            <li>✅ Hũ thuỷ tinh tái sử dụng – thu hồi hũ được giảm giá</li>
+            <li>✅ Có lựa chọn ít đường, không đường cho người ăn kiêng</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== REVIEWS ===== -->
+    <section class="section section--alt" id="reviews">
+      <div class="container">
+        <div class="section__head">
+          <h2>Khách hàng nói gì</h2>
+          <p>Hơn 2.000 đánh giá 5 sao</p>
+        </div>
+        <div class="reviews">
+          <figure class="review"><div class="stars">★★★★★</div><blockquote>Sữa chua dẻo, chua dịu, con mình ăn mỗi ngày. Giao hàng rất nhanh, đóng gói kỹ.</blockquote><figcaption>— Chị Lan, Cầu Giấy</figcaption></figure>
+          <figure class="review"><div class="stars">★★★★★</div><blockquote>Vị dâu tây tươi cực ngon, không bị ngọt gắt. Sẽ đặt dài dài!</blockquote><figcaption>— Anh Tuấn, Quận 3</figcaption></figure>
+          <figure class="review"><div class="stars">★★★★★</div><blockquote>Sữa chua Hy Lạp không đường rất hợp chế độ eat clean của mình.</blockquote><figcaption>— Bạn Hà, Đà Nẵng</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FAQ ===== -->
+    <section class="section" id="faq">
+      <div class="container container--narrow">
+        <div class="section__head"><h2>Câu hỏi thường gặp</h2></div>
+        <details class="faq"><summary>Sữa chua bảo quản được bao lâu?</summary><p>Bảo quản ngăn mát tủ lạnh (2–6°C) dùng tốt trong 7 ngày kể từ ngày sản xuất in trên nắp.</p></details>
+        <details class="faq"><summary>Phí giao hàng là bao nhiêu?</summary><p>Phí 20.000đ/đơn nội thành. Miễn phí cho đơn từ 200.000đ.</p></details>
+        <details class="faq"><summary>Tôi có thể thanh toán bằng cách nào?</summary><p>Thanh toán khi nhận hàng (COD), chuyển khoản ngân hàng hoặc ví điện tử.</p></details>
+        <details class="faq"><summary>Có đặt sỉ hoặc đặt tiệc không?</summary><p>Có. Đơn từ 50 hũ vui lòng liên hệ hotline để được báo giá ưu đãi.</p></details>
+        <details class="faq"><summary>Trẻ em ăn được không?</summary><p>Trẻ từ 1 tuổi trở lên dùng được. Nên chọn dòng ít đường cho bé.</p></details>
+      </div>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section class="section section--alt" id="contact">
+      <div class="container contact">
+        <div class="contact__info">
+          <h2>Liên hệ với chúng tôi</h2>
+          <p>📍 123 Đường Hoa Sữa, Quận 1, TP. Hồ Chí Minh</p>
+          <p>📞 Hotline: 0900 000 000</p>
+          <p>✉️ Email: hello@yuna.vn</p>
+          <p>🕗 Mở cửa: 7:00 – 21:00 mỗi ngày</p>
+        </div>
+        <form class="form" id="contactForm" novalidate>
+          <label>Họ và tên<input name="name" required /></label>
+          <label>Email hoặc số điện thoại<input name="contact" required /></label>
+          <label>Nội dung<textarea name="message" rows="4" required></textarea></label>
+          <button class="btn btn--primary" type="submit">Gửi tin nhắn</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div>
+        <a href="#home" class="logo logo--light">🍓 Yu<span>na</span></a>
+        <p>Sữa chua tươi làm thủ công mỗi ngày.</p>
+      </div>
+      <div>
+        <h4>Khám phá</h4>
+        <a href="#products">Sản phẩm</a><a href="#about">Về chúng tôi</a><a href="#faq">Hỏi đáp</a>
+      </div>
+      <div>
+        <h4>Chính sách</h4>
+        <a href="#faq">Giao hàng</a><a href="#faq">Đổi trả</a><a href="#faq">Thanh toán</a>
+      </div>
+      <div>
+        <h4>Nhận ưu đãi</h4>
+        <form class="newsletter" id="newsletter">
+          <input type="email" placeholder="Email của bạn" required />
+          <button class="btn btn--primary" type="submit">Đăng ký</button>
+        </form>
+      </div>
+    </div>
+    <p class="footer__copy">© <span id="year"></span> Yuna. All rights reserved.</p>
+  </footer>
+
+  <!-- ===== CART DRAWER ===== -->
+  <div class="overlay" id="overlay" hidden></div>
+  <aside class="drawer" id="cartDrawer" aria-label="Giỏ hàng">
+    <div class="drawer__head">
+      <h3>Giỏ hàng của bạn</h3>
+      <button class="icon-btn" data-close>✕</button>
+    </div>
+    <div class="drawer__body" id="cartItems"></div>
+    <div class="drawer__foot" id="cartFoot">
+      <div class="coupon">
+        <input id="couponInput" placeholder="Mã giảm giá" />
+        <button class="btn btn--ghost" id="applyCoupon">Áp dụng</button>
+      </div>
+      <p class="coupon-msg" id="couponMsg"></p>
+      <div class="totals" id="cartTotals"></div>
+      <button class="btn btn--primary btn--block" id="checkoutBtn">Tiến hành đặt hàng</button>
+    </div>
+  </aside>
+
+  <!-- ===== PRODUCT MODAL ===== -->
+  <div class="modal" id="productModal" hidden>
+    <div class="modal__box">
+      <button class="icon-btn modal__close" data-close>✕</button>
+      <div id="productDetail"></div>
+    </div>
+  </div>
+
+  <!-- ===== CHECKOUT MODAL ===== -->
+  <div class="modal" id="checkoutModal" hidden>
+    <div class="modal__box modal__box--wide">
+      <button class="icon-btn modal__close" data-close>✕</button>
+      <h3>Thông tin đặt hàng</h3>
+      <div class="checkout">
+        <form class="form" id="checkoutForm" novalidate>
+          <label>Họ và tên *<input name="name" required /></label>
+          <label>Số điện thoại *<input name="phone" required placeholder="09xxxxxxxx" /></label>
+          <label>Địa chỉ giao hàng *<input name="address" required /></label>
+          <label>Thời gian nhận
+            <select name="time">
+              <option>Càng sớm càng tốt</option>
+              <option>Sáng (8:00 – 11:00)</option>
+              <option>Chiều (13:00 – 17:00)</option>
+              <option>Tối (18:00 – 21:00)</option>
+            </select>
+          </label>
+          <fieldset class="pay">
+            <legend>Phương thức thanh toán</legend>
+            <label><input type="radio" name="payment" value="COD" checked /> 💵 Thanh toán khi nhận hàng</label>
+            <label><input type="radio" name="payment" value="Chuyển khoản" /> 🏦 Chuyển khoản ngân hàng</label>
+            <label><input type="radio" name="payment" value="Ví điện tử" /> 📱 Ví điện tử</label>
+          </fieldset>
+          <label>Ghi chú<textarea name="note" rows="2"></textarea></label>
+          <button class="btn btn--primary btn--block" type="submit">Xác nhận đặt hàng</button>
+        </form>
+        <div class="summary" id="checkoutSummary"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SUCCESS / ORDERS MODAL ===== -->
+  <div class="modal" id="infoModal" hidden>
+    <div class="modal__box">
+      <button class="icon-btn modal__close" data-close>✕</button>
+      <div id="infoContent"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
